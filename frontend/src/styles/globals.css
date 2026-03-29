@@ -1,0 +1,147 @@
+/* MentorApp Design System
+   Dramatic dark theme with DOOM-meme aesthetic */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Bebas+Neue&display=swap');
+
+:root {
+  /* ── Core Palette ─────────────────────────── */
+  --bg-void:        #080a0f;
+  --bg-surface:     #0d1117;
+  --bg-card:        #111720;
+  --bg-elevated:    #161d29;
+  --bg-overlay:     rgba(0,0,0,0.7);
+
+  /* ── Accent Colors ────────────────────────── */
+  --accent-blood:   #c0392b;     /* danger / threatening mode */
+  --accent-amber:   #f39c12;     /* warning / distraction */
+  --accent-cyan:    #00d2ff;     /* info / cool focus */
+  --accent-green:   #2ecc71;     /* success / XP earned */
+  --accent-purple:  #8e44ad;     /* mentor / AI actions */
+  --accent-white:   #e8edf3;
+
+  /* ── Typography ───────────────────────────── */
+  --font-display:   'Bebas Neue', sans-serif;
+  --font-body:      'Space Grotesk', sans-serif;
+  --font-mono:      'JetBrains Mono', monospace;
+
+  /* ── Spacing ──────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Radii ────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* ── Shadows ──────────────────────────────── */
+  --shadow-glow-red:    0 0 20px rgba(192, 57, 43, 0.4);
+  --shadow-glow-cyan:   0 0 20px rgba(0, 210, 255, 0.3);
+  --shadow-glow-green:  0 0 20px rgba(46, 204, 113, 0.3);
+  --shadow-card:        0 4px 24px rgba(0,0,0,0.4);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--accent-white);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb {
+  background: var(--bg-elevated);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+
+/* ── Typography scales ────────────────────── */
+h1, h2, h3, h4, h5 { font-family: var(--font-display); letter-spacing: 0.04em; }
+code, pre { font-family: var(--font-mono); }
+
+/* ── Utility classes ──────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+}
+
+.glow-red  { box-shadow: var(--shadow-glow-red); }
+.glow-cyan { box-shadow: var(--shadow-glow-cyan); }
+.glow-green{ box-shadow: var(--shadow-glow-green); }
+
+.mono { font-family: var(--font-mono); }
+
+/* ── Avatar container (floating) ─────────── */
+.avatar-container {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: 9999;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── XP Bar ───────────────────────────────── */
+.xp-bar {
+  height: 6px;
+  background: var(--bg-elevated);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+  border-radius: 3px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Animations ───────────────────────────── */
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 10px rgba(192,57,43,0.3); }
+  50%       { box-shadow: 0 0 30px rgba(192,57,43,0.8); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-4px) rotate(-0.5deg); }
+  75%       { transform: translateX(4px) rotate(0.5deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes darken-vignette {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-float    { animation: float 3s ease-in-out infinite; }
+.animate-shake    { animation: shake 0.3s ease-in-out 3; }
+.animate-pulse-red{ animation: pulse-red 2s ease-in-out infinite; }
